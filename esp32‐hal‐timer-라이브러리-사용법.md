@@ -8,10 +8,14 @@ hw_timer_t *timer = NULL; // 타이머 핸들러 변수
 
 void setup() {
   // 타이머 초기화
-  timer = timerBegin(0, 80, true); // 타이머 번호, 분주기 주파수 (80MHz 기준), 자동 재로딩 모드 설정
-  timerAttachInterrupt(timer, &timerCallback, true); // 타이머 인터럽트 콜백 함수 연결, edge 타입 설정 (true: 하강 에지, false: 상승 에지)
-  timerAlarmWrite(timer, 1000000, true); // 타이머 주기 설정 (마이크로초 단위), 자동 재로딩 모드 설정
-  timerAlarmEnable(timer); // 타이머 활성화
+  
+timer = timerBegin(0, 80, true); // 타이머 번호, 분주기 주파수 (80MHz 기준), 자동 재로딩 모드 설정
+  
+timerAttachInterrupt(timer, &timerCallback, true); // 타이머 인터럽트 콜백 함수 연결, edge 타입 설정 (true: 하강 에지, false: 상승 에지)
+  
+timerAlarmWrite(timer, 1000000, true); // 타이머 주기 설정 (마이크로초 단위), 자동 재로딩 모드 설정
+  
+timerAlarmEnable(timer); // 타이머 활성화
 }
 
 void loop() {
